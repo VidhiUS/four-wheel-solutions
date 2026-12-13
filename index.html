@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Four Wheel Solutions | Mirik</title>
+  <meta name="description" content="Buy, Sell, Exchange & Finance cars in Mirik. Four Wheel Solutions - Thana Line, Near Youth Hostel."/>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card: #161616;
+      --red: #e11d1d;
+      --red-dark: #b91414;
+      --silver: #cfcfcf;
+      --text: #f2f2f2;
+      --muted: #9a9a9a;
+      --border: #2a2a2a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Header */
+    header {
+      background: #000;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-wrap img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #222;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+    .brand span { color: var(--red); }
+    .call-btn {
+      background: var(--red);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .call-btn:active { background: var(--red-dark); }
+
+    /* Hero */
+    .hero {
+      padding: 28px 16px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #111 0%, var(--bg) 100%);
+    }
+    .hero h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .services span {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    /* Section titles */
+    .section {
+      padding: 20px 16px 8px;
+    }
+    .section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section h2::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    /* Car grid */
+    .cars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 0 16px 24px;
+    }
+    @media (min-width: 560px) {
+      .cars { grid-template-columns: 1fr 1fr; }
+    }
+    .car-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+    .car-img {
+      height: 200px;
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .car-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .car-img .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--red);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+    .car-img .placeholder {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 10px;
+    }
+    /* Two photos support */
+    .car-photos {
+      display: flex;
+      height: 200px;
+      background: #1a1a1a;
+    }
+    .car-photos .photo-main {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .car-photos .photo-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .car-photos .photo-second {
+      width: 38%;
+      border-left: 2px solid var(--border);
+      overflow: hidden;
+    }
+    .car-photos .photo-second img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .car-body { padding: 14px; }
+    .car-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .car-meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .car-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .car-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 11px 8px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      min-width: 80px;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+    .btn-call {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-delete {
+      background: transparent;
+      border: 1px solid #5a1a1a;
+      color: #e88;
+      flex: 0 0 auto;
+      padding: 11px 12px;
+      display: none; /* Hidden by default - only for owner */
+    }
+    .btn-delete.show { display: inline-block; }
+    .btn-delete:active { background: #3a1010; }
+
+    /* Stock desk - hidden by default */
+    .owner-only {
+      display: none;
+    }
+    .owner-only.visible {
+      display: block;
+    }
+
+    .desk {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 0 16px 28px;
+      padding: 18px;
+    }
+    .desk h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .desk label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 10px;
+    }
+    .desk input, .desk select, .desk textarea {
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+    }
+    .desk textarea { min-height: 70px; resize: vertical; }
+    .desk .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .desk button[type="submit"] {
+      width: 100%;
+      margin-top: 16px;
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .desk button[type="submit"]:active { background: var(--red-dark); }
+    .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Image preview in form */
+    .img-preview-wrap {
+      margin-top: 10px;
+      display: none;
+    }
+    .img-preview-wrap.show { display: block; }
+    .img-preview-wrap .previews {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .img-preview-wrap img {
+      max-height: 110px;
+      max-width: 140px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+    .img-preview-wrap button {
+      margin-top: 8px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Logo update */
+    .logo-desk {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 0 16px 28px;
+      padding: 18px;
+    }
+    .logo-desk h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .logo-current {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .logo-current img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #222;
+      border: 1px solid var(--border);
+    }
+    .logo-desk input[type="file"] {
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+    .logo-desk .note { margin-top: 8px; }
+
+    /* Contact */
+    footer {
+      background: #000;
+      border-top: 1px solid var(--border);
+      padding: 28px 16px 40px;
+      text-align: center;
+    }
+    footer .big-logo {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #222;
+    }
+    footer h3 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+    footer .tag {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 320px;
+      margin: 0 auto 20px;
+    }
+    .contact-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 13px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .contact-links a.wa { background: #25D366; border: none; color: #fff; }
+    .address {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .address strong { color: var(--text); }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    /* Owner login bar */
+    .owner-bar {
+      text-align: center;
+      padding: 12px 16px;
+      background: #111;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .owner-bar button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .owner-bar button:active { background: #222; }
+    .owner-status {
+      display: none;
+      color: #6f6;
+      font-weight: 600;
+    }
+    .owner-status.visible { display: inline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <img id="headerLogo" src="logo.png" alt="4W Logo" />
+    <div class="brand">Four Wheel <span>Solutions</span></div>
+  </div>
+  <a class="call-btn" href="tel:9339923389">Call Now</a>
+</header>
+
+<section class="hero">
+  <h1>Your Trusted Car Partner in Mirik</h1>
+  <p>Buy • Sell • Exchange • Finance</p>
+  <div class="services">
+    <span>BUY</span>
+    <span>SELL</span>
+    <span>EXCHANGE</span>
+    <span>FINANCE</span>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Available Cars</h2>
+</section>
+
+<div class="cars" id="carList">
+  <!-- Cars will be injected by JS -->
+</div>
+
+<!-- OWNER ONLY SECTIONS -->
+<div class="owner-only" id="ownerSections">
+  <section class="section">
+    <h2>Stock Desk (Owner)</h2>
+  </section>
+
+  <div class="desk">
+    <h3>Add / Update a Car</h3>
+    <form id="carForm">
+      <label>Car Name / Model</label>
+      <input type="text" id="carName" placeholder="e.g. Maruti Swift VXI 2019" required />
+
+      <div class="row">
+        <div>
+          <label>Year</label>
+          <input type="number" id="carYear" placeholder="2019" min="1990" max="2026" />
+        </div>
+        <div>
+          <label>Price (₹)</label>
+          <input type="text" id="carPrice" placeholder="4,85,000" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Fuel</label>
+          <select id="carFuel">
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>CNG</option>
+            <option>Electric</option>
+          </select>
+        </div>
+        <div>
+          <label>KM Driven</label>
+          <input type="text" id="carKm" placeholder="42,000 km" />
+        </div>
+      </div>
+
+      <label>Car Photos (up to 2 photos)</label>
+      <input type="file" id="carPhoto" accept="image/*" multiple />
+      <div class="img-preview-wrap" id="photoPreviewWrap">
+        <div class="previews" id="photoPreviews"></div>
+        <button type="button" id="clearPhoto">Remove photos</button>
+      </div>
+
+      <label>Notes (optional)</label>
+      <textarea id="carNotes" placeholder="Single owner, new tyres, finance available..."></textarea>
+
+      <button type="submit">Add Car to Listings</button>
+      <p class="note">Photos + car data are saved in <strong>this browser only</strong>. Customers who open the shared link will see the sample cars until you host a version with shared data (see suggestions below).</p>
+    </form>
+  </div>
+
+  <div class="logo-desk">
+    <h3>Update Logo</h3>
+    <div class="logo-current">
+      <img id="logoPreview" src="logo.png" alt="Current logo" />
+      <div>
+        <div style="font-weight:600;font-size:0.95rem;">Current logo</div>
+        <div style="color:var(--muted);font-size:0.82rem;">PNG works best (square)</div>
+      </div>
+    </div>
+    <label for="logoFile">Choose new logo (PNG or JPG)</label>
+    <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" />
+    <p class="note">Logo is saved in this browser. Place a file named <strong>logo.png</strong> next to index.html for a permanent default.</p>
+  </div>
+</div>
+
+<footer>
+  <img class="big-logo" id="footerLogo" src="logo.png" alt="4W" />
+  <h3>Four Wheel Solutions</h3>
+  <p class="tag">Buy • Sell • Exchange • Finance</p>
+
+  <div class="contact-links">
+    <a class="wa" href="https://wa.me/919339923389" target="_blank">WhatsApp Us</a>
+    <a href="tel:9339923389">Call 9339923389</a>
+    <a href="https://maps.google.com/?q=Thana+Line+Mirik+Near+Youth+Hostel" target="_blank">Open in Google Maps</a>
+  </div>
+
+  <p class="address">
+    <strong>Thana Line, Mirik</strong><br/>
+    Near Youth Hostel<br/>
+    Phone / WhatsApp: 9339923389
+  </p>
+</footer>
+
+<div class="owner-bar">
+  <span id="ownerStatus" class="owner-status">Owner mode active</span>
+  <button type="button" id="ownerToggle">Owner Login</button>
+</div>
+
+<script>
+  const WA_NUMBER = "919339923389"; // with country code for wa.me
+  const OWNER_PASSWORD = "4wheel"; // Change this password to something only you know
+
+  // Default sample cars (no images)
+  const defaultCars = [
+    {
+      id: 1,
+      name: "Maruti Suzuki Swift VXI",
+      year: 2019,
+      price: "4,85,000",
+      fuel: "Petrol",
+      km: "48,000 km",
+      notes: "Single owner, excellent condition",
+      photos: []
+    },
+    {
+      id: 2,
+      name: "Hyundai Creta SX",
+      year: 2021,
+      price: "11,25,000",
+      fuel: "Diesel",
+      km: "32,000 km",
+      notes: "Sunroof, finance available",
+      photos: []
+    },
+    {
+      id: 3,
+      name: "Tata Nexon XZ+",
+      year: 2022,
+      price: "9,40,000",
+      fuel: "Petrol",
+      km: "21,500 km",
+      notes: "Almost new, under warranty",
+      photos: []
+    },
+    {
+      id: 4,
+      name: "Mahindra Scorpio S11",
+      year: 2018,
+      price: "8,75,000",
+      fuel: "Diesel",
+      km: "67,000 km",
+      notes: "Powerful, well maintained",
+      photos: []
+    },
+    {
+      id: 5,
+      name: "Toyota Innova Crysta",
+      year: 2017,
+      price: "10,90,000",
+      fuel: "Diesel",
+      km: "89,000 km",
+      notes: "7 seater, family favourite",
+      photos: []
+    },
+    {
+      id: 6,
+      name: "Honda City VX",
+      year: 2020,
+      price: "7,65,000",
+      fuel: "Petrol",
+      km: "38,000 km",
+      notes: "Automatic, pure petrol",
+      photos: []
+    }
+  ];
+
+  let pendingPhotos = []; // array of dataURLs, max 2
+  let isOwner = false;
+
+  function loadCars() {
+    const saved = localStorage.getItem("fws_cars");
+    if (saved) {
+      try {
+        const cars = JSON.parse(saved);
+        // migrate old single photo to photos array
+        return cars.map(c => {
+          if (c.photo && !c.photos) {
+            c.photos = c.photo ? [c.photo] : [];
+            delete c.photo;
+          }
+          if (!c.photos) c.photos = [];
+          return c;
+        });
+      } catch (e) {
+        return defaultCars.slice();
+      }
+    }
+    localStorage.setItem("fws_cars", JSON.stringify(defaultCars));
+    return defaultCars.slice();
+  }
+
+  function saveCars(cars) {
+    localStorage.setItem("fws_cars", JSON.stringify(cars));
+  }
+
+  function loadLogo() {
+    const saved = localStorage.getItem("fws_logo");
+    if (saved) {
+      document.getElementById("headerLogo").src = saved;
+      document.getElementById("footerLogo").src = saved;
+      document.getElementById("logoPreview").src = saved;
+    }
+  }
+
+  function saveLogo(dataUrl) {
+    localStorage.setItem("fws_logo", dataUrl);
+    document.getElementById("headerLogo").src = dataUrl;
+    document.getElementById("footerLogo").src = dataUrl;
+    document.getElementById("logoPreview").src = dataUrl;
+  }
+
+  function setOwnerMode(active) {
+    isOwner = active;
+    localStorage.setItem("fws_owner", active ? "1" : "0");
+    const sections = document.getElementById("ownerSections");
+    const status = document.getElementById("ownerStatus");
+    const btn = document.getElementById("ownerToggle");
+    if (active) {
+      sections.classList.add("visible");
+      status.classList.add("visible");
+      btn.textContent = "Logout Owner";
+    } else {
+      sections.classList.remove("visible");
+      status.classList.remove("visible");
+      btn.textContent = "Owner Login";
+    }
+    // refresh delete buttons
+    document.querySelectorAll(".btn-delete").forEach(b => {
+      if (active) b.classList.add("show");
+      else b.classList.remove("show");
+    });
+  }
+
+  function renderCars() {
+    const cars = loadCars();
+    const list = document.getElementById("carList");
+
+    if (!cars.length) {
+      list.innerHTML = `<div class="empty">No cars listed right now.<br/>Add one from the Stock Desk (Owner login required).</div>`;
+      return;
+    }
+
+    list.innerHTML = cars.map(car => {
+      const waText = encodeURIComponent(`Hi, I'm interested in the ${car.name} (${car.year || ""}) listed for ₹${car.price}. Is it still available?`);
+      
+      let imgHtml = "";
+      const photos = car.photos || [];
+      if (photos.length >= 2) {
+        imgHtml = `
+          <div class="car-photos">
+            <div class="photo-main">
+              <span class="badge">${car.fuel || "Car"}</span>
+              <img src="${photos[0]}" alt="${car.name}" />
+            </div>
+            <div class="photo-second">
+              <img src="${photos[1]}" alt="${car.name} photo 2" />
+            </div>
+          </div>`;
+      } else if (photos.length === 1) {
+        imgHtml = `
+          <div class="car-img">
+            <span class="badge">${car.fuel || "Car"}</span>
+            <img src="${photos[0]}" alt="${car.name}" />
+          </div>`;
+      } else {
+        imgHtml = `
+          <div class="car-img">
+            <span class="badge">${car.fuel || "Car"}</span>
+            <span class="placeholder">${car.year || ""} ${car.km ? "• " + car.km : ""}</span>
+          </div>`;
+      }
+
+      return `
+        <div class="car-card" data-id="${car.id}">
+          ${imgHtml}
+          <div class="car-body">
+            <div class="car-title">${car.name}</div>
+            <div class="car-meta">${car.year || ""}${car.km ? " • " + car.km : ""}${car.notes ? " • " + car.notes : ""}</div>
+            <div class="car-price">₹${car.price}</div>
+            <div class="car-actions">
+              <a class="btn btn-whatsapp" href="https://wa.me/${WA_NUMBER}?text=${waText}" target="_blank">WhatsApp</a>
+              <a class="btn btn-call" href="tel:9339923389">Call</a>
+              <button type="button" class="btn btn-delete${isOwner ? " show" : ""}" data-delete="${car.id}">Remove</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    // Attach delete handlers
+    list.querySelectorAll("[data-delete]").forEach(btn => {
+      btn.addEventListener("click", function () {
+        if (!isOwner) return;
+        const id = Number(this.getAttribute("data-delete"));
+        if (confirm("Remove this car from the listings?")) {
+          const cars = loadCars().filter(c => c.id !== id);
+          saveCars(cars);
+          renderCars();
+        }
+      });
+    });
+  }
+
+  // Photo preview for new car (max 2)
+  document.getElementById("carPhoto").addEventListener("change", function (e) {
+    const files = Array.from(e.target.files || []).slice(0, 2);
+    pendingPhotos = [];
+    const previewContainer = document.getElementById("photoPreviews");
+    previewContainer.innerHTML = "";
+
+    if (!files.length) {
+      document.getElementById("photoPreviewWrap").classList.remove("show");
+      return;
+    }
+
+    let loaded = 0;
+    files.forEach((file, idx) => {
+      if (file.size > 2.5 * 1024 * 1024) {
+        alert("Please choose photos under 2.5 MB each so they save reliably in the browser.");
+        e.target.value = "";
+        pendingPhotos = [];
+        document.getElementById("photoPreviewWrap").classList.remove("show");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        pendingPhotos[idx] = ev.target.result;
+        const img = document.createElement("img");
+        img.src = ev.target.result;
+        img.alt = "Preview " + (idx + 1);
+        previewContainer.appendChild(img);
+        loaded++;
+        if (loaded === files.length) {
+          document.getElementById("photoPreviewWrap").classList.add("show");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  document.getElementById("clearPhoto").addEventListener("click", function () {
+    pendingPhotos = [];
+    document.getElementById("carPhoto").value = "";
+    document.getElementById("photoPreviews").innerHTML = "";
+    document.getElementById("photoPreviewWrap").classList.remove("show");
+  });
+
+  // Logo upload
+  document.getElementById("logoFile").addEventListener("change", function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 1.5 * 1024 * 1024) {
+      alert("Logo should be under 1.5 MB.");
+      e.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      saveLogo(ev.target.result);
+      alert("Logo updated!");
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Add car form
+  document.getElementById("carForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!isOwner) {
+      alert("Please login as Owner first.");
+      return;
+    }
+    const cars = loadCars();
+    const newCar = {
+      id: Date.now(),
+      name: document.getElementById("carName").value.trim(),
+      year: document.getElementById("carYear").value || "",
+      price: document.getElementById("carPrice").value.trim(),
+      fuel: document.getElementById("carFuel").value,
+      km: document.getElementById("carKm").value.trim(),
+      notes: document.getElementById("carNotes").value.trim(),
+      photos: pendingPhotos.filter(Boolean).slice(0, 2)
+    };
+    cars.unshift(newCar);
+    try {
+      saveCars(cars);
+    } catch (err) {
+      alert("Could not save (storage full). Try smaller photos or remove old cars.");
+      return;
+    }
+    pendingPhotos = [];
+    document.getElementById("carPhoto").value = "";
+    document.getElementById("photoPreviews").innerHTML = "";
+    document.getElementById("photoPreviewWrap").classList.remove("show");
+    renderCars();
+    this.reset();
+    alert("Car added! Scroll up to see it.");
+  });
+
+  // Owner login / logout
+  document.getElementById("ownerToggle").addEventListener("click", function () {
+    if (isOwner) {
+      setOwnerMode(false);
+      return;
+    }
+    const pass = prompt("Enter Owner password:");
+    if (pass === OWNER_PASSWORD) {
+      setOwnerMode(true);
+    } else if (pass !== null) {
+      alert("Wrong password.");
+    }
+  });
+
+  // Initial
+  loadLogo();
+  // restore owner mode if previously logged in on this browser
+  if (localStorage.getItem("fws_owner") === "1") {
+    setOwnerMode(true);
+  } else {
+    setOwnerMode(false);
+  }
+  renderCars();
+</script>
+</body>
+</html>
